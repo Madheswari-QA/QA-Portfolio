@@ -94,3 +94,12 @@ Test Data: User ID: 1, Method: DELETE, Send 4 times frequently
 Expected Output: Status Code should be 429 Too many Requests
 Actual Output: Status Code 429 Too many Requests
 Result: Pass
+
+## Test Case ID : API_11
+Module: API Testing
+Scenario: Verify GET Todos with Multiple Query Params - Filter by User and Status
+Steps: 1. Open Postman 2. Select GET 3. Enter URL https://jsonplaceholder.typicode.com/todos?userId=1&completed=false 4. Click Send
+Test Data: Query Params: userId=1, completed=false
+Expected Output: Status Code should be 200 OK and Response should show only Todos where userId=1 and completed=false
+Actual Output: Status Code 200 OK and Response showed only User 1's Not Completed Todos
+Result: Pass
