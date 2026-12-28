@@ -14,6 +14,17 @@ Currently seeking a QA Tester role to strengthen hands-on expertise in API, Jira
 - JIRA
 - Agile
 - FME Validation
+
+## Postman Collections - Practical Proof
+
+I have done practical API Testing in Postman using JSONPlaceholder API.
+
+Below are my exported Postman Collections for reference:
+
+1. My Collection.postman_collection.json - Contains 12 requests: GET, POST, PUT, DELETE, PATCH for Users and Todos
+2. JSONPlaceholder Env.postman_collection.json - Contains GET All Users and GET Single User tests
+
+These collections can be imported into Postman to verify my practical work.
   
 ## Projects in this Repo
 1. Test Cases for Login Page
