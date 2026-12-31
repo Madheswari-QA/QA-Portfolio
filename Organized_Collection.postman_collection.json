@@ -1,0 +1,1138 @@
+{
+  "info": {
+    "_postman_id": "6c47a41c-87af-4e23-89d2-61ae926d084f",
+    "name": "Organized_Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60986576",
+    "_collection_link": "https://go.postman.co/collection/60986576-6c47a41c-87af-4e23-89d2-61ae926d084f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "GET Collection_variable users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/users/1",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET environment_variable users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/users/1",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "post collection_variable users",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\" : \"Madhes\",\r\n    \"username\":\"madhes\",\r\n    \"email\":\"madhes@test.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/users",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "posts",
+      "item": [
+        {
+          "name": "GET Environment variable posts query param",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/posts?userid=1&id=1",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "userid",
+                  "value": "1"
+                },
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET environment_variable posts path params",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/posts/5",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "posts",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Headers",
+      "item": [
+        {
+          "name": "GET environment_variable posts with header",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/posts/1",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authorization",
+      "item": [
+        {
+          "name": "No Auth",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/users/1",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Basic Auth_httpbin_wrong password",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "username",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "pass",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{bin_Url}}/basic-auth/username/password",
+              "host": [
+                "{{bin_Url}}"
+              ],
+              "path": [
+                "basic-auth",
+                "username",
+                "password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Basic Auth_httpbin_Correct password",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "username",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "password",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{bin_Url}}/basic-auth/username/password",
+              "host": [
+                "{{bin_Url}}"
+              ],
+              "path": [
+                "basic-auth",
+                "username",
+                "password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API Key__wrong value with cat api",
+          "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "x-api-key",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "123456789",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cat_Url}}/v1/favourites",
+              "host": [
+                "{{cat_Url}}"
+              ],
+              "path": [
+                "v1",
+                "favourites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API Key_Correct value with cat api",
+          "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "value",
+                  "value": "YOUR_API_KEY_HERE",
+                  "type": "string"
+                },
+                {
+                  "key": "key",
+                  "value": "x-api-key",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cat_Url}}/v1/favourites",
+              "host": [
+                "{{cat_Url}}"
+              ],
+              "path": [
+                "v1",
+                "favourites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Token Bearer_To get token using login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"eve.holt@reqres.in\",\r\n    \"password\":\"cityslicka\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{reqres_Url}}/api/login",
+              "host": [
+                "{{reqres_Url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Token Bearer_with Token from login_bin allows any value",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "123456",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"eve.holt@reqres.in\",\r\n    \"password\":\"cityslicka\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{bin_Url}}/bearer",
+              "host": [
+                "{{bin_Url}}"
+              ],
+              "path": [
+                "bearer"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TokenBearer_without token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"eve.holt@reqres.in\",\r\n    \"password\":\"cityslicka\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{bin_Url}}/bearer",
+              "host": [
+                "{{bin_Url}}"
+              ],
+              "path": [
+                "bearer"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "JWT Token",
+          "request": {
+            "auth": {
+              "type": "jwt",
+              "jwt": [
+                {
+                  "key": "algorithm",
+                  "value": "HS256",
+                  "type": "string"
+                },
+                {
+                  "key": "secret",
+                  "value": "secret",
+                  "type": "string"
+                },
+                {
+                  "key": "isSecretBase64Encoded",
+                  "value": false,
+                  "type": "boolean"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "payload",
+                  "value": "{\"username\":\"emilys\"}",
+                  "type": "string"
+                },
+                {
+                  "key": "queryParamKey",
+                  "value": "token",
+                  "type": "string"
+                },
+                {
+                  "key": "header",
+                  "value": "{}",
+                  "type": "string"
+                },
+                {
+                  "key": "headerPrefix",
+                  "value": "Bearer",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{echo_Url}}/get",
+              "host": [
+                "{{echo_Url}}"
+              ],
+              "path": [
+                "get"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OAuth 2.0_To get access token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials"
+                },
+                {
+                  "key": "client_id",
+                  "value": "m2m"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "secret"
+                },
+                {
+                  "key": "scope",
+                  "value": "api"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{demo.duendesoftware_Url}}/connect/token",
+              "host": [
+                "{{demo.duendesoftware_Url}}"
+              ],
+              "path": [
+                "connect",
+                "token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OAuth 2.0_ with correct Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IkMwNzU3NERDMUYzM0Y3MzI1MkFFQjE5RkM4MDU3NzZFIiwieDV0IjoiRmFJT04tRE5JZjk4X0EzYUJBUFZMbmVIV2hjIiwidHlwIjoiYXQrand0In0.eyJpc3MiOiJodHRwczovL2RlbW8uZHVlbmRlc29mdHdhcmUuY29tIiwibmJmIjoxNzk4NzE3MDg0LCJpYXQiOjE3OTg3MTcwODQsImV4cCI6MTc5ODcyMDY4NCwiYXVkIjoiYXBpIiwic2NvcGUiOlsiYXBpIl0sImNsaWVudF9pZCI6Im0ybSIsImp0aSI6IkREMDFBMjRDMzczQjgxNERCNUYyMTEyQThFQ0EwMUUwIn0.pP0fOqcyBUSHJm3MAXIriY5zZXDlNabHGALu_tWxDSZAGbckCclDxyifVZF40YHt_BT4zd9qo9RdzFZdQ4_B7EN-ymZhZhf_mOC9_wbS91KJLyMJM3T0gNSrGqDmJasBaqfOcaLkCuUMS0heB5mutD7dfZ9JpiGYKI7bkKYNMsUamouaM8QRIBanmAXpIV-xI9fCZR0crewrSx8DHQ_d7jshDZsssyOCfBvbwz_u8GHUmeHYI87ayy9LMUdR4Os43Q-iZ-LjIu-vvVn9sGLkqaxQGFNZ3yU83aGdRcQlX0x1Ub19LvnEhW1ECXqXaZJpnAiyNFJi5Y1x4ZwshOtc_Q",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{demo.duendesoftware_Url}}/api/test",
+              "host": [
+                "{{demo.duendesoftware_Url}}"
+              ],
+              "path": [
+                "api",
+                "test"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Other Error Status",
+      "item": [
+        {
+          "name": "405 Status Code",
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"eve.holt@reqres.in\",\r\n    \"password\":\"cityslicka\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{bin_Url}}",
+              "host": [
+                "{{bin_Url}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Status Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "live_YZE6BGykVD769mSEXOIu717G0Erh07JhiVY26DvGX4miHs3D42vQ4T8WS68Rsyzk"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"image_id\"=\"7mm\",\r\n    \"sub_id\"=\"madhes\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{cat_Url}}/v1/favourites",
+              "host": [
+                "{{cat_Url}}"
+              ],
+              "path": [
+                "v1",
+                "favourites"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bug",
+      "item": [
+        {
+          "name": "Bug_Price field accepts negative value",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"price\":\"-1000\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dummy_Url}}/products/1",
+              "host": [
+                "{{dummy_Url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Allows to update title field as empty",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\":\"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dummy_Url}}/products/1",
+              "host": [
+                "{{dummy_Url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Allows discountPercentage > 100",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"discountPercentage\":\"111111\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dummy_Url}}/products/1",
+              "host": [
+                "{{dummy_Url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "No datatype validation or appropriate value range check in any of the fields",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"discountPercentage\":\"QA\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dummy_Url}}/products/1",
+              "host": [
+                "{{dummy_Url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Chaining",
+      "item": [
+        {
+          "name": "To get accessToken",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"emilys\",\r\n    \"password\":\"emilyspass\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dummy_Url}}/auth/login",
+              "host": [
+                "{{dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "To get accessToken and save it as collectionVariable",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var entireResponse= pm.response.json();",
+                  "pm.collectionVariables.set(\"currentToken\", entireResponse.accessToken)"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"emilys\",\r\n    \"password\":\"emilyspass\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dummy_Url}}/auth/login",
+              "host": [
+                "{{dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "To view the data after getting accessToken as collection variable",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dummy_Url}}/auth/me",
+              "host": [
+                "{{dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Refresh Token",
+      "item": [
+        {
+          "name": "To get both accessToken and refreshToken, then create collection variables",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var response_Data=pm.response.json();",
+                  "pm.collectionVariables.set(\"currentToken\",response_Data.accessToken);",
+                  "pm.collectionVariables.set(\"refreshToken\",response_Data.refreshToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"emilys\",\r\n    \"password\":\"emilyspass\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dummy_Url}}/auth/login",
+              "host": [
+                "{{dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "using RefreshToken to get new accessToken",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var response_Data=pm.response.json();",
+                  "pm.collectionVariables.set(\"currentToken\",response_Data.accessToken);",
+                  "pm.collectionVariables.set(\"refreshToken\",response_Data.refreshToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"refreshToken\":\"{{refreshToken}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dummy_Url}}/auth/refresh",
+              "host": [
+                "{{dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pre-Request",
+      "item": [
+        {
+          "name": "Pre-request Script with Console writeup & Collection Variable Creation",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "//To create random number",
+                  "let randomNumber = Math.floor(Math.random() * 1000);",
+                  "",
+                  "let newTitle = \"Product Name \" + randomNumber +\" \"+ Date.now();",
+                  "",
+                  "//To create that randomTitle as collectionVariable",
+                  "",
+                  "pm.collectionVariables.set(\"randomTitle\" , newTitle);",
+                  "",
+                  "//To print it in console",
+                  "console.log(\"Created Title: \" +newTitle);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\":\"{{randomTitle}}\",\r\n    \"price\":100\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dummy_Url}}/products/add",
+              "host": [
+                "{{dummy_Url}}"
+              ],
+              "path": [
+                "products",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Test",
+      "item": [
+        {
+          "name": "With Script Check(Pre and Post Script)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "//To check whether the response is 201",
+                  "",
+                  "pm.test(\"Status code is 201\",function() {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "//To check whether the title is empty",
+                  "",
+                  "pm.test(\"Title is not empty\", function() {",
+                  "let jsonData = pm.response.json();",
+                  "pm.expect(jsonData.title).to.not.be.empty;",
+                  "});",
+                  "",
+                  "//To check whether the price is not negative",
+                  "",
+                  "pm.test(\"Price is not negative\", function() {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.price).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "//To check the response time",
+                  "",
+                  "pm.test(\"Response time is less than 2000ms\", function() {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "//To create random number",
+                  "let randomNumber = Math.floor(Math.random() * 1000);",
+                  "",
+                  "let newTitle = \"Product Name \" + randomNumber +\" \"+ Date.now();",
+                  "",
+                  "//To create that randomTitle as collectionVariable",
+                  "",
+                  "pm.collectionVariables.set(\"randomTitle\" , newTitle);",
+                  "",
+                  "//To print it in console",
+                  "console.log(\"Created Title: \" +newTitle);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"{{randomTitle}}\",\r\n    \"price\": -1000\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dummy_Url}}/products/add",
+              "host": [
+                "{{dummy_Url}}"
+              ],
+              "path": [
+                "products",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_Url",
+      "value": ""
+    },
+    {
+      "key": "bin_Url",
+      "value": ""
+    },
+    {
+      "key": "cat_Url",
+      "value": ""
+    },
+    {
+      "key": "reqres_Url",
+      "value": ""
+    },
+    {
+      "key": "dummy_Url",
+      "value": ""
+    },
+    {
+      "key": "echo_Url",
+      "value": ""
+    },
+    {
+      "key": "demo.duendesoftware_Url",
+      "value": ""
+    },
+    {
+      "key": "currentToken",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "randomTitle",
+      "value": ""
+    }
+  ]
+}
